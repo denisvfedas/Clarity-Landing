@@ -9,45 +9,395 @@
 </head>
 <body>
 
+  <!-- Shared icon sprite: reused via <use href="#icon-*"> to avoid repeating SVG paths -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-check" viewBox="0 0 20 20">
+        <path d="M4 10.5l3.5 3.5L16 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- ===== Nav ===== -->
-  <header class="nav">
+  <header class="nav" data-nav>
+    <div class="nav__container">
+      <a href="#" class="nav__logo">Clarity</a>
+
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        data-nav-toggle
+      >
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <div class="nav__menu" id="nav-menu" data-nav-menu>
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#features" class="nav__link">Features</a></li>
+          <li class="nav__item"><a href="#how-it-works" class="nav__link">How it Works</a></li>
+          <li class="nav__item"><a href="#pricing" class="nav__link">Pricing</a></li>
+          <li class="nav__item"><a href="#testimonials" class="nav__link">Testimonials</a></li>
+        </ul>
+        <button type="button" class="nav__cta btn btn--primary btn--sm" data-trial-open>Start Free Trial</button>
+      </div>
+    </div>
   </header>
 
   <main>
 
     <!-- ===== Hero ===== -->
     <section class="hero">
+      <div class="hero__container">
+        <div class="hero__content">
+          <h1 class="hero__title" data-typewriter-title>Spreadsheets, without the <span class="hero__typewriter" data-typewriter data-typewriter-words="chaos.|broken formulas.|version conflicts.|final_v3.xlsx.">chaos.</span></h1>
+          <p class="hero__subtitle">Clarity gives mid-sized teams the familiar grid workflow — now with real-time collaboration, automation, and the data integrity spreadsheets were never built for.</p>
+          <div class="hero__actions">
+            <button type="button" class="hero__cta btn btn--primary" data-trial-open>Start Free Trial</button>
+            <a href="#" class="hero__cta btn btn--ghost">Watch Demo</a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true" data-reveal>
+          <svg class="hero__mockup" viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg">
+            <rect class="hero__mockup-frame" x="1" y="1" width="478" height="338" rx="16"></rect>
+            <rect class="hero__mockup-bar" x="1" y="1" width="478" height="40" rx="16"></rect>
+            <circle class="hero__mockup-dot" cx="24" cy="21" r="5"></circle>
+            <circle class="hero__mockup-dot" cx="44" cy="21" r="5"></circle>
+            <circle class="hero__mockup-dot" cx="64" cy="21" r="5"></circle>
+            <circle class="hero__mockup-avatar hero__mockup-avatar--a" cx="404" cy="21" r="10"></circle>
+            <circle class="hero__mockup-avatar hero__mockup-avatar--b" cx="424" cy="21" r="10"></circle>
+            <g class="hero__mockup-grid">
+              <line x1="24" y1="72" x2="456" y2="72"></line>
+              <line x1="24" y1="112" x2="456" y2="112"></line>
+              <line x1="24" y1="152" x2="456" y2="152"></line>
+              <line x1="24" y1="192" x2="456" y2="192"></line>
+              <line x1="24" y1="232" x2="456" y2="232"></line>
+              <line x1="24" y1="272" x2="456" y2="272"></line>
+              <line x1="24" y1="312" x2="456" y2="312"></line>
+              <line x1="24" y1="72" x2="24" y2="312"></line>
+              <line x1="132" y1="72" x2="132" y2="312"></line>
+              <line x1="240" y1="72" x2="240" y2="312"></line>
+              <line x1="348" y1="72" x2="348" y2="312"></line>
+              <line x1="456" y1="72" x2="456" y2="312"></line>
+            </g>
+            <rect class="hero__mockup-cell hero__mockup-cell--accent" x="132" y="112" width="108" height="40" rx="4"></rect>
+            <rect class="hero__mockup-cell hero__mockup-cell--success" x="240" y="192" width="108" height="40" rx="4"></rect>
+          </svg>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Social Proof ===== -->
     <section class="social-proof">
+      <div class="social-proof__container reveal" data-reveal>
+        <h2 class="social-proof__label">Trusted by teams at</h2>
+        <ul class="social-proof__logos">
+          <li class="social-proof__logo">Northwind</li>
+          <li class="social-proof__logo">Fenwick &amp; Co.</li>
+          <li class="social-proof__logo">Loop Analytics</li>
+          <li class="social-proof__logo">Bramble</li>
+          <li class="social-proof__logo">Vertex Mfg.</li>
+          <li class="social-proof__logo">Halcyon</li>
+        </ul>
+      </div>
     </section>
 
     <!-- ===== Features (4) ===== -->
     <section class="features" id="features">
+      <div class="features__container">
+        <h2 class="features__title reveal" data-reveal>Everything your spreadsheets never had</h2>
+        <div class="features__grid">
+          <article class="features__card reveal" data-reveal>
+            <span class="features__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3"></circle>
+                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path>
+                <circle cx="17" cy="7" r="2.5"></circle>
+                <path d="M15.5 13.2c2.7.4 4.5 2.7 4.5 5.8"></path>
+              </svg>
+            </span>
+            <h3 class="features__card-title">Real-Time Collaboration</h3>
+            <p class="features__card-description">Every teammate sees the same live grid, with cursors, comments, and changes synced instantly — no more emailing versions back and forth.</p>
+          </article>
+
+          <article class="features__card reveal" data-reveal>
+            <span class="features__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"></path>
+              </svg>
+            </span>
+            <h3 class="features__card-title">Built-In Automation</h3>
+            <p class="features__card-description">Turn repetitive formulas and manual updates into workflows that run themselves, so your team can focus on decisions, not data entry.</p>
+          </article>
+
+          <article class="features__card reveal" data-reveal>
+            <span class="features__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"></path>
+                <path d="M9 12.5l2 2 4-4.5"></path>
+              </svg>
+            </span>
+            <h3 class="features__card-title">Data You Can Trust</h3>
+            <p class="features__card-description">Validation rules, permissions, and full version history catch mistakes before they spread — and let you roll back the moment they don't.</p>
+          </article>
+
+          <article class="features__card reveal" data-reveal>
+            <span class="features__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="2"></rect>
+                <path d="M3.5 9.5h17M3.5 15.5h17M9.5 3.5v17M15.5 3.5v17"></path>
+              </svg>
+            </span>
+            <h3 class="features__card-title">The Grid You Already Know</h3>
+            <p class="features__card-description">Same rows, columns, and formulas your team has always used — just without the broken links, stale copies, and "final_v3" guesswork.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- ===== How It Works (3 steps) ===== -->
     <section class="how-it-works" id="how-it-works">
+      <div class="how-it-works__container">
+        <h2 class="how-it-works__title reveal" data-reveal>Up and running in three steps</h2>
+        <ol class="how-it-works__list">
+          <li class="how-it-works__step reveal" data-reveal>
+            <span class="how-it-works__number" aria-hidden="true">01</span>
+            <h3 class="how-it-works__step-title">Import your spreadsheets</h3>
+            <p class="how-it-works__step-description">Bring in your existing files in minutes — formulas, formatting, and structure carry over, so nothing gets lost in the move.</p>
+          </li>
+          <li class="how-it-works__step reveal" data-reveal>
+            <span class="how-it-works__number" aria-hidden="true">02</span>
+            <h3 class="how-it-works__step-title">Invite your team</h3>
+            <p class="how-it-works__step-description">Add teammates with the right permissions and start collaborating on the same live grid immediately, no training required.</p>
+          </li>
+          <li class="how-it-works__step reveal" data-reveal>
+            <span class="how-it-works__number" aria-hidden="true">03</span>
+            <h3 class="how-it-works__step-title">Automate the busywork</h3>
+            <p class="how-it-works__step-description">Set up rules and workflows once, then let Clarity handle the recurring updates, checks, and reminders that used to eat your afternoons.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- ===== Testimonials (3) ===== -->
     <section class="testimonials" id="testimonials">
+      <div class="testimonials__container">
+        <h2 class="testimonials__title reveal" data-reveal>Teams that made the switch</h2>
+        <div class="testimonials__grid">
+          <article class="testimonials__card reveal" data-reveal>
+            <blockquote class="testimonials__quote">
+              <p>"Clarity replaced twelve linked spreadsheets and the anxiety that came with them. We finally trust our numbers."</p>
+            </blockquote>
+            <footer class="testimonials__meta">
+              <span class="testimonials__avatar" aria-hidden="true">MC</span>
+              <div class="testimonials__attribution">
+                <p class="testimonials__name">Maya Chen</p>
+                <p class="testimonials__role">Operations Lead, Fenwick &amp; Co.</p>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonials__card reveal" data-reveal>
+            <blockquote class="testimonials__quote">
+              <p>"Our finance team stopped emailing 'final_v2' files overnight. Everyone's looking at the same live grid now."</p>
+            </blockquote>
+            <footer class="testimonials__meta">
+              <span class="testimonials__avatar" aria-hidden="true">DO</span>
+              <div class="testimonials__attribution">
+                <p class="testimonials__name">Daniel Ortiz</p>
+                <p class="testimonials__role">Finance Manager, Northwind</p>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonials__card reveal" data-reveal>
+            <blockquote class="testimonials__quote">
+              <p>"Rolling out automation rules took an afternoon, not a quarter. Clarity just fit the way we already worked."</p>
+            </blockquote>
+            <footer class="testimonials__meta">
+              <span class="testimonials__avatar" aria-hidden="true">PR</span>
+              <div class="testimonials__attribution">
+                <p class="testimonials__name">Priya Raman</p>
+                <p class="testimonials__role">Team Lead, Loop Analytics</p>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Pricing (3 tiers) ===== -->
     <section class="pricing" id="pricing">
+      <div class="pricing__container">
+        <h2 class="pricing__title reveal" data-reveal>Simple, transparent pricing</h2>
+        <p class="pricing__intro reveal" data-reveal>Start free. Upgrade when your team is ready for more automation and control.</p>
+        <div class="pricing__billing reveal" role="group" aria-label="Billing period" data-reveal data-billing-toggle>
+          <button type="button" class="pricing__billing-option pricing__billing-option--active" aria-pressed="true" data-billing="monthly">Monthly</button>
+          <button type="button" class="pricing__billing-option" aria-pressed="false" data-billing="annual">Annual <span class="pricing__billing-save">Save 20%</span></button>
+        </div>
+        <div class="pricing__grid">
+          <article class="pricing__card reveal" data-reveal>
+            <h3 class="pricing__tier-name">Starter</h3>
+            <p class="pricing__price"><span class="pricing__price-amount" data-price data-price-monthly="$29" data-price-annual="$23">$29</span><span class="pricing__price-period">/mo</span></p>
+            <p class="pricing__billing-note" data-price-note data-note-monthly="Billed monthly" data-note-annual="$276 billed annually">Billed monthly</p>
+            <p class="pricing__description">For small teams getting off spreadsheets.</p>
+            <ul class="pricing__features">
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Up to 10 users</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Real-time collaboration</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>30-day version history</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Standard support</span></li>
+            </ul>
+            <button type="button" class="pricing__cta btn btn--ghost" data-trial-open data-trial-plan="Starter">Start Free Trial</button>
+          </article>
+
+          <article class="pricing__card pricing__card--featured reveal" data-reveal>
+            <span class="pricing__badge">Most Popular</span>
+            <h3 class="pricing__tier-name">Pro</h3>
+            <p class="pricing__price"><span class="pricing__price-amount" data-price data-price-monthly="$79" data-price-annual="$63">$79</span><span class="pricing__price-period">/mo</span></p>
+            <p class="pricing__billing-note" data-price-note data-note-monthly="Billed monthly" data-note-annual="$756 billed annually">Billed monthly</p>
+            <p class="pricing__description">For growing teams that need automation.</p>
+            <ul class="pricing__features">
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Up to 50 users</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Everything in Starter</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Workflow automation</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Advanced permissions</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Priority support</span></li>
+            </ul>
+            <button type="button" class="pricing__cta btn btn--primary" data-trial-open data-trial-plan="Pro">Start Free Trial</button>
+          </article>
+
+          <article class="pricing__card reveal" data-reveal>
+            <h3 class="pricing__tier-name">Enterprise</h3>
+            <p class="pricing__price"><span class="pricing__price-amount">Custom</span></p>
+            <p class="pricing__billing-note">Tailored to your organization</p>
+            <p class="pricing__description">For organizations with complex needs.</p>
+            <ul class="pricing__features">
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Unlimited users</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Everything in Pro</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>SSO &amp; audit logs</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Dedicated success manager</span></li>
+              <li class="pricing__feature"><svg class="pricing__check" aria-hidden="true"><use href="#icon-check"></use></svg><span>Custom SLAs</span></li>
+            </ul>
+            <a href="#" class="pricing__cta btn btn--ghost">Contact Sales</a>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Final CTA ===== -->
     <section class="final-cta">
+      <div class="final-cta__container reveal" data-reveal>
+        <h2 class="final-cta__title">Ready to leave spreadsheet chaos behind?</h2>
+        <p class="final-cta__subtitle">Join mid-sized teams who've already made the switch to Clarity.</p>
+        <button type="button" class="final-cta__cta btn btn--primary" data-trial-open>Start Free Trial</button>
+      </div>
     </section>
 
   </main>
 
   <!-- ===== Footer ===== -->
   <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <p class="footer__logo">Clarity</p>
+          <p class="footer__tagline">The spreadsheet, evolved.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer">
+          <div class="footer__column">
+            <h3 class="footer__heading">Product</h3>
+            <ul class="footer__list">
+              <li><a href="#features" class="footer__link">Features</a></li>
+              <li><a href="#how-it-works" class="footer__link">How it Works</a></li>
+              <li><a href="#pricing" class="footer__link">Pricing</a></li>
+              <li><a href="#testimonials" class="footer__link">Testimonials</a></li>
+            </ul>
+          </div>
+          <div class="footer__column">
+            <h3 class="footer__heading">Company</h3>
+            <ul class="footer__list">
+              <li><a href="#" class="footer__link">About</a></li>
+              <li><a href="#" class="footer__link">Careers</a></li>
+              <li><a href="#" class="footer__link">Blog</a></li>
+              <li><a href="#" class="footer__link">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer__column">
+            <h3 class="footer__heading">Legal</h3>
+            <ul class="footer__list">
+              <li><a href="#" class="footer__link">Privacy Policy</a></li>
+              <li><a href="#" class="footer__link">Terms of Service</a></li>
+              <li><a href="#" class="footer__link">Security</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 Clarity. All rights reserved.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Clarity on X">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 4l16 16M20 4L4 20"></path>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Clarity on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">in</text>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Clarity on GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6 3 12l5 6M16 6l5 6-5 6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
   </footer>
+
+  <!-- ===== Trial Signup Modal ===== -->
+  <dialog class="modal" aria-labelledby="trial-modal-title" data-trial-modal>
+    <div class="modal__panel">
+      <button type="button" class="modal__close" aria-label="Close" data-trial-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+
+      <div class="modal__view" data-trial-form-view>
+        <h2 class="modal__title" id="trial-modal-title">Start your free trial</h2>
+        <p class="modal__subtitle" data-trial-plan-label>No credit card required. Bring your spreadsheets — we'll handle the rest.</p>
+        <form class="modal__form" novalidate data-trial-form>
+          <div class="modal__field">
+            <label class="modal__label" for="trial-name">Full name</label>
+            <input class="modal__input" id="trial-name" name="name" type="text" autocomplete="name" required autofocus aria-describedby="trial-name-error">
+            <p class="modal__error" id="trial-name-error" hidden data-trial-error="name">Please enter your name.</p>
+          </div>
+          <div class="modal__field">
+            <label class="modal__label" for="trial-email">Work email</label>
+            <input class="modal__input" id="trial-email" name="email" type="email" autocomplete="email" required aria-describedby="trial-email-error">
+            <p class="modal__error" id="trial-email-error" hidden data-trial-error="email">Please enter a valid email address.</p>
+          </div>
+          <button type="submit" class="modal__submit btn btn--primary">Start Free Trial</button>
+          <p class="modal__fineprint">By signing up you agree to our Terms of Service and Privacy Policy.</p>
+        </form>
+      </div>
+
+      <div class="modal__view" hidden data-trial-success-view>
+        <h2 class="modal__title" tabindex="-1" data-trial-success-title>You're in!</h2>
+        <p class="modal__subtitle" data-trial-success-message>Check your inbox for a link to set up your workspace.</p>
+        <button type="button" class="modal__submit btn btn--ghost" data-trial-close>Close</button>
+      </div>
+    </div>
+  </dialog>
 
 </body>
 </html>
